@@ -1,1 +1,1056 @@
-<h1>DJ Bestie</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DJ Bestie — Your night, turned on</title>
+  <meta name="description" content="DJ Bestie brings earthy sophistication and bold allure to weddings, club nights, and private parties. Book your set.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: #4A1E63;
+      --color-accent: #B2183C;
+      --color-violet: #7A2FB3;
+      --color-violet-soft: #C9A6E8;
+      --color-bg: #F8F5EE;
+      --color-text: #1C1222;
+      --color-tint: #E8DCE8;
+      --color-surface: #FFFFFF;
+
+      --font-heading: 'Fraunces', Georgia, serif;
+      --font-body: 'Atkinson Hyperlegible', sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 28px;
+      --radius-pill: 999px;
+
+      --shadow-soft: 0 18px 40px -24px rgba(28, 18, 34, 0.35);
+      --max: 1180px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--color-text);
+      background-color: var(--color-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img,
+    svg {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 600;
+      line-height: 1.1;
+      margin: 0 0 0.5em;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 1.1em;
+      max-width: 68ch;
+    }
+
+    .wrap {
+      width: min(100% - 2.5rem, var(--max));
+      margin-inline: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-violet);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow--light {
+      color: var(--color-tint);
+    }
+
+    .section {
+      padding: clamp(3.5rem, 8vw, 6.5rem) 0;
+    }
+
+    .section-head {
+      max-width: 60ch;
+      margin-bottom: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1;
+      padding: 0.95rem 1.6rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid transparent;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid var(--color-violet);
+      outline-offset: 3px;
+    }
+
+    .btn--primary {
+      background-color: var(--color-accent);
+      color: var(--color-bg);
+      box-shadow: 0 14px 30px -16px rgba(178, 24, 60, 0.85);
+    }
+
+    .btn--primary:hover {
+      background-color: #96132f;
+    }
+
+    .btn--secondary {
+      background-color: var(--color-primary);
+      color: var(--color-bg);
+    }
+
+    .btn--secondary:hover {
+      background-color: #3a174e;
+    }
+
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--color-bg);
+      border-color: rgba(248, 245, 238, 0.45);
+    }
+
+    .btn--ghost:hover {
+      border-color: var(--color-bg);
+      background-color: rgba(248, 245, 238, 0.08);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: var(--radius-pill);
+      color: var(--color-bg);
+    }
+
+    .badge--violet {
+      background-color: var(--color-violet);
+    }
+
+    .badge--crimson {
+      background-color: var(--color-accent);
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(248, 245, 238, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--color-tint);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.35rem;
+      text-decoration: none;
+      color: var(--color-primary);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      flex: none;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center, var(--color-accent) 0 22%, transparent 23%),
+        repeating-radial-gradient(circle at center, #2b1338 0 2px, var(--color-primary) 2px 5px);
+      box-shadow: inset 0 0 0 2px rgba(248, 245, 238, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--color-text);
+      padding: 0.25rem 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .nav .btn {
+      padding: 0.7rem 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(155deg, #361450 0%, var(--color-primary) 45%, #6b2aa0 100%);
+      color: var(--color-bg);
+      padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(4rem, 9vw, 7.5rem);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      right: -180px;
+      top: -220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(178, 24, 60, 0.55), transparent 62%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      left: -160px;
+      bottom: -200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 47, 179, 0.45), transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6.5vw, 4.6rem);
+      font-weight: 700;
+      line-height: 1.02;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--color-violet-soft);
+    }
+
+    .hero p {
+      font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+      color: rgba(248, 245, 238, 0.88);
+      max-width: 46ch;
+      margin-bottom: 1.8rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .hero-video {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      margin-inline: auto;
+      aspect-ratio: 9 / 16;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(248, 245, 238, 0.28);
+      background-color: #241031;
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.75), 0 0 70px -20px rgba(122, 47, 179, 0.85);
+    }
+
+    .hero-video video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-video::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(to top, rgba(28, 18, 34, 0.55), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-video-tag {
+      position: absolute;
+      left: 1rem;
+      bottom: 1rem;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-bg);
+    }
+
+    .hero-video-tag::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--color-accent);
+      box-shadow: 0 0 0 4px rgba(178, 24, 60, 0.3);
+    }
+
+    /* Ticker */
+    .ticker {
+      background-color: var(--color-violet);
+      color: var(--color-bg);
+      overflow: hidden;
+      padding: 0.85rem 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      gap: 2.5rem;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+
+    .ticker-track span {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .ticker-track span::after {
+      content: "✦";
+      margin-left: 2.5rem;
+      opacity: 0.7;
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .about-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: clamp(2rem, 4vw, 3rem);
+      background: linear-gradient(150deg, var(--color-primary), #5c2a86 60%, var(--color-violet));
+      color: var(--color-bg);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .about-card::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      right: -80px;
+      bottom: -80px;
+      border-radius: 50%;
+      border: 2px solid rgba(232, 220, 232, 0.25);
+    }
+
+    .about-card .quote {
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 2.4vw, 1.7rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.35;
+      margin: 0 0 1.2rem;
+    }
+
+    .about-card .attribution {
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      color: var(--color-tint);
+      margin: 0;
+    }
+
+    .about-body h2 {
+      font-size: clamp(1.9rem, 4vw, 2.9rem);
+    }
+
+    .about-list {
+      list-style: none;
+      margin: 1.6rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .about-list li {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      font-size: 1rem;
+    }
+
+    .about-list .dot {
+      flex: none;
+      width: 26px;
+      height: 26px;
+      margin-top: 0.1rem;
+      border-radius: 50%;
+      display: grid;
+      place-content: center;
+      background-color: var(--color-violet);
+      color: var(--color-bg);
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+
+    /* Services */
+    .services {
+      background-color: var(--color-bg);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .service-card {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-tint);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-soft);
+      border-color: var(--color-primary);
+    }
+
+    .service-card .icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-content: center;
+      background-color: var(--color-tint);
+      color: var(--color-primary);
+      margin-bottom: 1.1rem;
+    }
+
+    .service-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 21 / 9;
+      object-fit: cover;
+      object-position: center 55%;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(74, 30, 99, 0.1);
+      margin-bottom: 1.1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      font-size: 0.97rem;
+      color: #3a2c44;
+      margin-bottom: 1.2rem;
+    }
+
+    .service-card .tag {
+      margin-top: auto;
+    }
+
+    /* From DJ Bestie */
+    .from-bestie {
+      background-color: var(--color-tint);
+    }
+
+    .from-bestie-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .from-bestie h2 {
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      margin-bottom: 0;
+    }
+
+    .from-bestie-photo {
+      display: block;
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      margin: 0 0 1.2rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(74, 30, 99, 0.1);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .from-bestie-note {
+      background-color: var(--color-bg);
+      border: 1px solid rgba(74, 30, 99, 0.1);
+      border-left: 4px solid var(--color-violet);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.8rem, 4vw, 2.8rem);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .from-bestie-note p {
+      font-size: 1.05rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .from-bestie-note p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .from-bestie-note .signature {
+      display: block;
+      margin-top: 1.4rem;
+      font-family: var(--font-heading);
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--color-primary);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      background-color: var(--color-bg);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+
+    .testimonial {
+      background-color: var(--color-surface);
+      border: 1px solid var(--color-tint);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+    }
+
+    .stars {
+      color: var(--color-violet);
+      letter-spacing: 0.15em;
+      font-size: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .testimonial blockquote {
+      margin: 0 0 1.2rem;
+      font-family: var(--font-heading);
+      font-size: 1.08rem;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    .testimonial .who {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .who .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--color-tint);
+      color: var(--color-primary);
+      display: grid;
+      place-content: center;
+      font-weight: 700;
+      flex: none;
+    }
+
+    .who strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .who span {
+      color: #5a4a66;
+    }
+
+    /* Booking */
+    .booking {
+      background: linear-gradient(150deg, var(--color-primary) 0%, #4f1f78 55%, var(--color-violet) 100%);
+      color: var(--color-bg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .booking::before {
+      content: "";
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      right: -140px;
+      top: -180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(122, 47, 179, 0.4), transparent 65%);
+      pointer-events: none;
+    }
+
+    .booking-inner {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(2rem, 5vw, 4rem);
+      align-items: center;
+    }
+
+    .booking h2 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+
+    .booking p {
+      color: rgba(248, 245, 238, 0.85);
+      margin-bottom: 1.8rem;
+    }
+
+    .booking-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .booking-card {
+      background-color: rgba(248, 245, 238, 0.07);
+      border: 1px solid rgba(232, 220, 232, 0.25);
+      border-radius: var(--radius-md);
+      padding: 1.8rem;
+      backdrop-filter: blur(4px);
+    }
+
+    .booking-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .booking-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(232, 220, 232, 0.18);
+      font-size: 0.95rem;
+    }
+
+    .booking-row:last-child {
+      border-bottom: 0;
+    }
+
+    .booking-row span {
+      color: rgba(248, 245, 238, 0.7);
+    }
+
+    .booking-row strong {
+      text-align: right;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      padding: clamp(2.5rem, 5vw, 4rem) 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(232, 220, 232, 0.18);
+    }
+
+    .site-footer .brand {
+      color: var(--color-bg);
+      margin-bottom: 1rem;
+    }
+
+    .site-footer p {
+      color: rgba(248, 245, 238, 0.7);
+      font-size: 0.95rem;
+      max-width: 36ch;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-tint);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .footer-col a {
+      text-decoration: none;
+      font-size: 0.95rem;
+      color: rgba(248, 245, 238, 0.8);
+    }
+
+    .footer-col a:hover {
+      color: var(--color-bg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.8rem;
+      font-size: 0.85rem;
+      color: rgba(248, 245, 238, 0.6);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .from-bestie-grid,
+      .booking-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-video {
+        max-width: 300px;
+      }
+
+      .card-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .from-bestie-photo {
+        max-width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .ticker-track {
+        animation: none;
+      }
+
+      .btn:hover,
+      .service-card:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        DJ Bestie
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary" href="#booking">Book Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow eyebrow--light">Weddings · Clubs · Private Events</span>
+          <h1>Your night,<br><em>turned on.</em></h1>
+          <p>DJ Bestie reads the room and turns up the heat. Building bridges between generations so everyone dances the night away.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#booking">Book a Set</a>
+          </div>
+        </div>
+        <div class="hero-video">
+          <video src="header-video.mp4" poster="header-video-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="DJ Bestie performing live"></video>
+          <span class="hero-video-tag">Live &amp; in motion</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>House</span><span>Soul</span><span>Afrobeat</span><span>Disco</span><span>Hip-Hop</span><span>Amapiano</span><span>R&amp;B</span><span>Latin</span>
+        <span>House</span><span>Soul</span><span>Afrobeat</span><span>Disco</span><span>Hip-Hop</span><span>Amapiano</span><span>R&amp;B</span><span>Latin</span>
+      </div>
+    </div>
+
+    <section class="section about" id="about">
+      <div class="wrap about-grid">
+        <div class="about-card">
+          <p class="quote">“My singular intention is for every pu$$y to get wet. That's how we defeat fascism.”</p>
+          <p class="attribution">— DJ Bestie</p>
+        </div>
+        <div class="about-body">
+          <span class="eyebrow">The Sound</span>
+          <h2>Open and Welcoming for butts to twerk for the first time</h2>
+          <p>DJ Bestie will have the beats and rhythm to guide you so you can connect with yourself. Allow the room to come to you.</p>
+          <ul class="about-list">
+            <li><span class="dot" aria-hidden="true">✓</span><span>Take requests — your must-play songs always get a hearing.</span></li>
+            <li><span class="dot" aria-hidden="true">✓</span><span>Provide audio equipment — professional sound, set up and ready to go.</span></li>
+            <li><span class="dot" aria-hidden="true">✓</span><span>MC to guide the flow of the night, removing the guesswork.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">What I Play</span>
+          <h2>Sets for every kind of celebration.</h2>
+          <p>From intimate gatherings to full-scale nights, each booking is built around the people in the room.</p>
+        </div>
+        <div class="card-grid">
+          <article class="service-card">
+            <img class="service-image" src="wedding.jpg" alt="Guests dancing under colourful lights at a wedding reception" width="1600" height="900" loading="lazy">
+            <h3>Weddings</h3>
+            <p>Catering to Queer and Intercultural Couples, who care about people dancing and feeling great on their special day.</p>
+            <span class="badge badge--violet tag">Signature</span>
+          </article>
+          <article class="service-card">
+            <img class="service-image" src="clubvibes.jpg" alt="DJ Bestie smiling behind the decks at an outdoor party" width="2720" height="1530" loading="lazy">
+            <h3>Club Vibes</h3>
+            <p>Getting mommas and aunties out of the house and onto the dance floor with those 2000's vibes.</p>
+            <span class="badge badge--crimson tag">Popular</span>
+          </article>
+          <article class="service-card">
+            <img class="service-image" src="private-parties.jpg" alt="Guests smiling together at a private party" width="1281" height="601" loading="lazy">
+            <h3>Private Parties</h3>
+            <p>Birthdays, Graduations, House Parties, Reunions, you bring the people, I'll bring the beats.</p>
+            <span class="badge badge--violet tag">Tailored</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section from-bestie" id="from-bestie">
+      <div class="wrap from-bestie-grid">
+        <div>
+          <img class="from-bestie-photo" src="djbestie-cropped.jpeg" alt="DJ Bestie smiling behind the decks at an outdoor event" width="440" height="440" loading="lazy">
+          <h2>From DJ Bestie</h2>
+        </div>
+        <div class="from-bestie-note">
+          <p>I'm DJ Bestie — a toddler mama and Jewish girlie from Baltimore — who learned about the truths of the world from the rap and hip hop of the 2000s. I've danced in the clubs for years but never thought I could be the one behind the decks... until my mentor made me.</p>
+          <p>It feels like breathing air for me, creating an experience and vibe where people come alive and tap into that beautiful, sensual energy we all crave.</p>
+          <span class="signature">— DJ Bestie</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials" id="reviews">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Kind Words</span>
+          <h2>The floor was never empty.</h2>
+        </div>
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Emma was a fantastic DJ for our son’s bar mitzvah. She was professional, easy to coordinate with, and did a wonderful job reading the room to keep the fun going all night long. We couldn’t have been happier!”</blockquote>
+            <div class="who">
+              <span class="avatar" aria-hidden="true">S</span>
+              <div><strong>Sharon</strong><span>Bar mitzvah</span></div>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Effortless to work with and the set was unreal. The dance floor didn't clear all night.”</blockquote>
+            <div class="who">
+              <span class="avatar" aria-hidden="true">J</span>
+              <div><strong>Jordan R.</strong><span>Private party, London</span></div>
+            </div>
+          </article>
+          <article class="testimonial">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>“Professional, warm, and genuinely talented. Booked again for our next event without hesitation.”</blockquote>
+            <div class="who">
+              <span class="avatar" aria-hidden="true">S</span>
+              <div><strong>Sam K.</strong><span>Corporate event, Manchester</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section booking" id="booking">
+      <div class="wrap booking-inner">
+        <div>
+          <span class="eyebrow eyebrow--light">Let's Make It a Night</span>
+          <h2>Ready to fill the floor?</h2>
+          <p>Tell me about your event and I'll come back with availability and a plan. Dates book out fast — get in early.</p>
+          <div class="booking-actions">
+            <a class="btn btn--primary" href="mailto:info@emmabf.com">Book a Set</a>
+          </div>
+        </div>
+        <div class="booking-card">
+          <h3>At a glance</h3>
+          <div class="booking-row"><span>Lead time</span><strong>1–2 weeks</strong></div>
+          <div class="booking-row"><span>Coverage</span><strong>Burlington, Vermont · Montreal, QC · London, UK</strong></div>
+          <div class="booking-row"><span>Setup</span><strong>Sound — DJ equipment included</strong></div>
+          <div class="booking-row"><span>Response</span><strong>Within 24 hours</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true"></span>
+            DJ Bestie
+          </a>
+          <p>Earthy sophistication meets bold allure. Sets for weddings, clubs, and private events.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Get in touch</h4>
+          <ul>
+            <li><a href="mailto:info@emmabf.com">info@emmabf.com</a></li>
+            <li><a href="#booking">Book an event</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 DJ Bestie. All rights reserved.</span>
+        <span>Made for the dance floor.</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
