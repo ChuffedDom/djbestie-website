@@ -771,6 +771,36 @@
       max-width: 36ch;
     }
 
+    .social-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-top: 1.25rem;
+      border: 1px solid rgba(232, 220, 232, 0.35);
+      border-radius: 50%;
+      color: var(--color-bg);
+      background-color: rgba(248, 245, 238, 0.06);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .social-button:hover {
+      background-color: var(--color-accent);
+      border-color: var(--color-accent);
+      transform: translateY(-2px);
+    }
+
+    .social-button:focus-visible {
+      outline: 3px solid var(--color-violet-soft);
+      outline-offset: 3px;
+    }
+
+    .social-button svg {
+      width: 20px;
+      height: 20px;
+    }
+
     .footer-col h4 {
       font-family: var(--font-body);
       font-size: 0.8rem;
@@ -1029,6 +1059,13 @@
             DJ Bestie
           </a>
           <p>Earthy sophistication meets bold allure. Sets for weddings, clubs, and private events.</p>
+          <a class="social-button" href="https://www.instagram.com/djbestievt" target="_blank" rel="noopener noreferrer" aria-label="DJ Bestie on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </a>
         </div>
         <div class="footer-col">
           <h4>Explore</h4>
